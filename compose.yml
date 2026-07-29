@@ -1,0 +1,30 @@
+services:
+  app:
+    container_name: white-label-pwa
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./app:/app
+      # Keep the container's install; the host dir has no node_modules.
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      # Backend the dev proxy forwards app.config.ts `api.proxyPaths` to.
+      - VITE_API_TARGET=${VITE_API_TARGET:-http://host.docker.internal:8000}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    tty: true
+
+#  app-prod:
+#    container_name: white-label-pwa-prod
+#    build:
+#      context: .
+#      dockerfile: Dockerfile.Prod
+#      args:
+#        VITE_BRAND_NAME: "Acme Portal"
+#    ports:
+#      - "5174:5000"
+#    tty: true

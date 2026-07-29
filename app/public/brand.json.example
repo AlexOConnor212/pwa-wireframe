@@ -1,0 +1,25 @@
+{
+  "_comment": "Copy to brand.json to rebrand a deployment WITHOUT rebuilding. Same shape as brand.config.ts; omit anything you don't override. Cannot change the PWA manifest or the pre-rendered <title>.",
+  "identity": {
+    "name": "Example Portal",
+    "shortName": "Example",
+    "description": "Everyday operations for Example Ltd teams",
+    "tagline": "Powered by Example Ltd",
+    "legalLine": "\u00a9 2026 Example Ltd"
+  },
+  "assets": {
+    "banner": "/tenant/example-banner.svg",
+    "logo": "/tenant/example-logo.svg"
+  },
+  "theme": {
+    "themeColor": "#1f6feb",
+    "defaultMode": "light",
+    "light": { "primary": "#1f6feb", "accent": "#e8f0fe" },
+    "dark": { "primary": "#79a9ff", "accent": "#1a2333" }
+  },
+  "support": {
+    "label": "Contact support",
+    "email": "support@example.com",
+    "url": null
+  }
+}

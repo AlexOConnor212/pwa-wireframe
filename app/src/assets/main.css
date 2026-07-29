@@ -1,0 +1,25 @@
+@import './base.css';
+
+/* App-wide overrides only. Anything brand-specific belongs in brand.config.ts,
+   not here — this file should stay short in a white-label codebase. */
+
+.v-application {
+  font-family: var(--app-font-family) !important;
+}
+
+/* Vuetify sets font-weight on .v-btn__content, which blocks utility classes
+   applied to the outer .v-btn. */
+.v-btn.font-weight-bold .v-btn__content,
+.v-btn.font-weight-medium .v-btn__content {
+  font-weight: inherit;
+}
+
+/* Small buttons shouldn't inherit the 48px default height. */
+.v-btn--size-small {
+  height: 32px !important;
+}
+
+/* Touch targets: list rows on the launcher stay comfortably tappable. */
+.cursor-pointer {
+  cursor: pointer;
+}

@@ -1,0 +1,32 @@
+# Production image — static build served by `serve`.
+#
+# NOTE: `serve` is a plain static server; the Vite dev/preview proxy does NOT
+# exist here. Either set app.config.ts `api.baseUrl` to an absolute URL whose
+# backend sends CORS headers, or put this container behind a reverse proxy that
+# serves the app and forwards the API paths on the SAME origin.
+#
+# Brand per build:
+#   docker build -f Dockerfile.Prod --build-arg VITE_BRAND_NAME="Acme Portal" .
+FROM node:lts-alpine AS build
+
+RUN npm install -g pnpm@latest-10
+
+WORKDIR /app
+COPY ./app ./
+
+ARG VITE_BRAND_NAME
+ARG VITE_BRAND_SHORT_NAME
+ARG VITE_BRAND_DESCRIPTION
+ARG VITE_BRAND_PRIMARY
+
+RUN pnpm install --frozen-lockfile
+# Single-process build. `vue-tsc` in parallel needs far more memory and isn't
+# required to produce the bundle — run `pnpm type-check` separately in CI.
+RUN NODE_OPTIONS=--max-old-space-size=4096 pnpm exec vite build
+
+FROM node:lts-alpine
+RUN npm install -g serve
+WORKDIR /app
+COPY --from=build /app/dist ./dist
+EXPOSE 5000
+CMD ["serve", "-s", "dist", "-l", "5000"]

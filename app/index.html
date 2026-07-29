@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover: content reaches under the notch on iOS when installed.
+       interactive-widget=resizes-content: the on-screen keyboard shrinks the
+       viewport instead of scrolling it — matters for form and search screens. -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="description" content="%APP_DESCRIPTION%">
+  <meta name="theme-color" content="%THEME_COLOR%">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Placeholders are substituted at build time from brand.config.ts
+       (see the brand-html plugin in vite.config.ts). -->
+  <title>%APP_TITLE%</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="%FAVICON%" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="%APPLE_TOUCH_ICON%">
+</head>
+
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

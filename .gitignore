@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+
+# Per-deployment runtime branding — the example IS committed, the live file isn't.
+app/public/brand.json
+
+# Real customer artwork stays out of the template repo. The grey placeholders
+# in app/public/ ARE committed so a fresh clone builds; drop real logos in a
+# branch/overlay or serve them from /tenant/.
+app/public/tenant/
